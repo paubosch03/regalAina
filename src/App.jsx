@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
+const BASE = import.meta.env.BASE_URL;
+
 /* ============================================================
    PERSONALITZA NOMÉS AQUESTA PART
    ============================================================ */
@@ -17,52 +19,52 @@ const START_DATE = "2026-10-24";
 //           fins al final de l'arxiu, i així no es talla el fade-out.
 const LEFT_PHOTOS = [
   {
-    src: "/fotos/1.jpg",
+    src: "${BASE}fotos/1.jpg",
     caption: "",
     rot: -4,
-    audio: "/music/1.mp3",
+    audio: "${BASE}music/1.mp3",
     start: 0,
     length: 35,
   },
   {
-    src: "/fotos/2.jpg",
+    src: "${BASE}fotos/2.jpg",
     caption: "",
     rot: 3,
-    audio: "/music/2.mp3",
+    audio: "${BASE}music/2.mp3",
     start: 0,
     length: 35,
   },
   {
-    src: "/fotos/3.jpg",
+    src: "${BASE}fotos/3.jpg",
     caption: "",
     rot: -2,
-    audio: "/music/3.mp3",
+    audio: "${BASE}music/3.mp3",
     start: 0,
     length: 35,
   },
 ];
 const RIGHT_PHOTOS = [
   {
-    src: "/fotos/4.jpg",
+    src: "${BASE}fotos/4.jpg",
     caption: "",
     rot: 4,
-    audio: "/music/4.mp3",
+    audio: "${BASE}music/4.mp3",
     start: 0,
     length: 35,
   },
   {
-    src: "/fotos/5.jpg",
+    src: "${BASE}fotos/5.jpg",
     caption: "",
     rot: -3,
-    audio: "/music/5.mp3",
+    audio: "${BASE}music/5.mp3",
     start: 0,
     length: 35,
   },
   {
-    src: "/fotos/6.jpg",
+    src: "${BASE}fotos/6.jpg",
     caption: "",
     rot: 2,
-    audio: "/music/6.mp3",
+    audio: "${BASE}music/6.mp3",
     start: 0,
     length: 35,
   },
@@ -72,11 +74,11 @@ const RIGHT_PHOTOS = [
 //   wide: true  = foto horitzontal (3:2)
 //   wide: false = foto vertical (4:5)
 const FINAL_PHOTO = {
-  src: "/fotos/7.jpg",
+  src: "${BASE}fotos/7.jpg",
   caption: "",
   rot: -1,
   wide: true,
-  audio: "/music/7.mp3",
+  audio: "${BASE}music/7.mp3",
   start: 0,
   length: 35,
 };
