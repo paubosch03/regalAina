@@ -305,7 +305,7 @@ export default function App() {
    ============================================================ */
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
 
 .app {
   --pine: #0e2720;
@@ -320,7 +320,8 @@ const CSS = `
   overflow-x: hidden;
   background: radial-gradient(ellipse at top, var(--spruce) 0%, var(--pine) 62%);
   color: #f3ead8;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Kalam', 'Segoe Print', cursive;
+  font-weight: 700;
 }
 .app *, .app *::before, .app *::after { box-sizing: border-box; }
 
@@ -338,7 +339,7 @@ const CSS = `
 .top { text-align: center; margin-bottom: 56px; }
 .since { margin: 0 0 6px; font-size: 1.25rem; font-style: italic; color: var(--brass); }
 .date {
-  margin: 0; font-weight: 400; line-height: 1.1;
+  margin: 0; font-weight: 700; line-height: 1.1;
   font-size: clamp(2.4rem, 7vw, 4.4rem);
 }
 .count { margin: 14px 0 0; font-size: 1.2rem; font-style: italic; color: rgba(243, 234, 216, 0.7); }
