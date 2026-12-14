@@ -162,6 +162,44 @@ function Snow() {
   );
 }
 
+// Dibuix a tinta d'una branca d'arbocer amb baies, a dalt de la carta
+function Holly() {
+  const half = (
+    <>
+      <path d="M96 30 C84 10 58 8 40 26 C58 40 84 42 96 30 Z" fill="#cdb67e" />
+      <path d="M96 30 Q66 27 44 26" />
+      <path d="M40 26 Q22 18 6 26 q-4 6 2 8" />
+    </>
+  );
+  return (
+    <svg className="holly" viewBox="0 0 200 60" aria-hidden="true">
+      <g fill="none" stroke="#5b4026" strokeWidth="1.4" strokeLinecap="round">
+        <g>{half}</g>
+        <g transform="translate(200 0) scale(-1 1)">{half}</g>
+        <g fill="#b3322e" stroke="#7d1c1a" strokeWidth="1">
+          <circle cx="100" cy="30" r="4.5" />
+          <circle cx="92" cy="37" r="4.5" />
+          <circle cx="108" cy="37" r="4.5" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+// Segell de cera vermella amb un cor gravat, a baix de la carta
+function Seal() {
+  const heart =
+    "M32 46 C22 38 20 31 24 28 C27.6 25.6 31 27.4 32 30 C33 27.4 36.4 25.6 40 28 C44 31 42 38 32 46 Z";
+  return (
+    <svg className="seal" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="35" r="26" fill="#b3322e" stroke="#7d1c1a" strokeWidth="2" />
+      <circle cx="32" cy="35" r="20" fill="none" stroke="#7d1c1a" strokeWidth="1" opacity=".5" />
+      <path d={heart} fill="#d4544e" transform="translate(1 1.5)" />
+      <path d={heart} fill="#8e2320" />
+    </svg>
+  );
+}
+
 function Photo({ src, caption, rot, wide, audio, playing, onPlay }) {
   const clickable = Boolean(audio);
   const classes = [
@@ -275,6 +313,7 @@ export default function App() {
         </aside>
 
         <article className="letter">
+          <Holly />
           <p className="greeting">{LETTER.greeting}</p>
           {LETTER.paragraphs.map((text, i) => (
             <p key={i}>{text}</p>
@@ -282,8 +321,9 @@ export default function App() {
           <p className="sign">
             {LETTER.closing}
             <br />
-            <em>{LETTER.signature}</em> <span className="heart">♥</span>
+            <em>{LETTER.signature}</em>
           </p>
+          <Seal />
         </article>
 
         <aside className="side right">
@@ -300,7 +340,7 @@ export default function App() {
 
 /* ============================================================
    ESTILS
-   Paleta: pi #0e2720 · avet #17402f · paper #fbf7ef · tinta #2e2a26
+   Paleta: pi #0e2720 · avet #17402f · pergamí #ecdcb0 · tinta #3b2a1d
            grèvol #b3322e · llautó #c9a45c
    ============================================================ */
 
@@ -310,8 +350,7 @@ const CSS = `
 .app {
   --pine: #0e2720;
   --spruce: #17402f;
-  --paper: #fbf7ef;
-  --ink: #2e2a26;
+  --ink: #3b2a1d;
   --holly: #b3322e;
   --brass: #c9a45c;
   position: relative;
@@ -404,31 +443,61 @@ const CSS = `
 }
 .photo.playing::after { background: var(--brass); color: var(--pine); }
 
-/* Carta */
+/* Carta antiga escrita a mà: pergamí plegat en tres, sense marcs,
+   lleugerament torta, amb vores cremades i un segell de cera */
 .letter {
   position: relative;
-  padding: 56px 56px 48px;
-  background: var(--paper); color: var(--ink);
-  border-radius: 3px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  padding: 52px 52px 104px;
+  color: var(--ink);
+  text-align: left;
+  border-radius: 5px 3px 7px 4px / 4px 7px 3px 5px;
+  background-color: #ecdcb0;
+  background-image:
+    linear-gradient(to bottom, transparent calc(33.33% - 1px), rgba(90, 55, 20, 0.2) 33.33%, rgba(255, 255, 255, 0.4) calc(33.33% + 1px), transparent calc(33.33% + 3px)),
+    linear-gradient(to bottom, transparent calc(66.66% - 1px), rgba(90, 55, 20, 0.2) 66.66%, rgba(255, 255, 255, 0.4) calc(66.66% + 1px), transparent calc(66.66% + 3px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .15 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 12%, rgba(255, 249, 225, 0.75), transparent 55%),
+    radial-gradient(ellipse at 88% 92%, rgba(140, 95, 40, 0.3), transparent 50%);
+  box-shadow:
+    inset 0 0 70px rgba(120, 80, 30, 0.4),
+    inset 0 0 6px rgba(90, 55, 20, 0.6),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.5deg);
   animation: rise 0.9s ease both;
 }
-.letter::before {
-  content: ""; position: absolute; inset: 12px;
-  border: 1px solid rgba(201, 164, 92, 0.55);
-  pointer-events: none;
+.letter .holly {
+  display: block; width: 150px;
+  margin: -10px 0 6px auto;
+  transform: rotate(5deg);
 }
-.letter p { margin: 0 0 1.1em; font-size: 1.3rem; line-height: 1.75; }
-.letter .greeting { font-size: 1.7rem; font-style: italic; color: var(--spruce); }
+.letter p {
+  margin: 0 0 1em;
+  font-size: 1.25rem; font-weight: 400; line-height: 1.9;
+}
+.letter .greeting {
+  font-size: 1.9rem; font-weight: 700; line-height: 1.3;
+  color: #5a2f1d;
+}
 .letter .sign { margin: 2rem 0 0; text-align: right; }
-.letter .sign em { color: var(--spruce); }
-.letter .heart { color: var(--holly); }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.letter .sign em {
+  font-size: 1.7rem; font-style: normal; font-weight: 700;
+  color: #5a2f1d;
+}
+.letter .seal {
+  position: absolute; left: 52px; bottom: 34px;
+  width: 76px; transform: rotate(-9deg);
+  filter: drop-shadow(0 3px 3px rgba(60, 25, 10, 0.45));
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px) rotate(-0.5deg); }
+  to { opacity: 1; transform: rotate(-0.5deg); }
+}
 
 /* Mòbil: carta primer, fotos a sota */
 @media (max-width: 960px) {
   .stage { grid-template-columns: 1fr; gap: 36px; }
-  .letter { order: 1; padding: 44px 28px 36px; }
+  .letter { order: 1; padding: 40px 26px 92px; }
+  .letter .seal { left: 28px; bottom: 28px; width: 60px; }
   .side.left, .side.right {
     flex-direction: row; flex-wrap: wrap;
     justify-content: center; align-items: flex-start;
