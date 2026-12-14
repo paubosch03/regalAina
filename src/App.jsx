@@ -85,7 +85,7 @@ const FINAL_PHOTO = {
 
 // La carta: substitueix el que va entre [claudàtors] pels vostres records reals.
 const LETTER = {
-  greeting: "La meva [sobrenom],",
+  greeting: "La meva Aineta,",
   paragraphs: [
     "Fa 10 mesos que els nostres camins es van creuar i, des d'aleshores, la meva vida té un altre color. Encara recordo el dia que ens vam conèixer: on érem, què duies posat, com de nerviós estava. No sabia que aquell dia començava la meva història preferida.",
     "Hem compartit un viatge, una rialla que no podíem aturar, una mala ratxa que hem superat junts. I en cada moment, gran o petit, m'he adonat de la mateixa cosa: amb tu tot se sent com estar a casa.",
