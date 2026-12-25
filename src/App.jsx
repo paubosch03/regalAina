@@ -89,14 +89,14 @@ const FINAL_PHOTO = {
 
 // La carta: substitueix el que va entre [claudàtors] pels vostres records reals.
 const LETTER = {
-  greeting: "La meva [sobrenom],",
+  greeting: "La meva Aineta,",
   paragraphs: [
     "Fa 10 mesos que els nostres camins es van creuar i, des d'aleshores, la meva vida té un altre color. Encara recordo el dia que ens vam conèixer: on érem, què duies posat, com de nerviós estava. No sabia que aquell dia començava la meva història preferida.",
     "Hem compartit un viatge, una rialla que no podíem aturar, una mala ratxa que hem superat junts. I en cada moment, gran o petit, m'he adonat de la mateixa cosa: amb tu tot se sent com estar a casa.",
     "Gràcies per la teva paciència, les teves abraçades, creure en mi. Aquest Nadal no volia regalar-te res que s'acabés, sinó un racó on guardar tot el que som, per tornar-hi sempre que vulguis recordar com de bonic ha estat i tot el que encara ens queda per viure.",
     "Bon Nadal. Per molts més junts.",
   ],
-  closing: "Amb tot el meu amor,",
+  closing: "",
   signature: "Pau Bosch",
 };
 
