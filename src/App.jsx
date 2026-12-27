@@ -130,6 +130,83 @@ function daysSince(iso) {
   return Math.max(0, Math.round((today - parseDate(iso)) / 86400000));
 }
 
+// Efecte de so en desembolicar el regal, generat amb codi (no cal cap arxiu):
+// paper que cruix, un "pop" quan es trenca el segell i un carilló d'espurnes.
+// Es crida des del clic, que és quan el navegador deixa fer sonar coses.
+function playUnwrap() {
+  try {
+    // iPhone: que soni encara que el telèfon estigui en silenci
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    ctx.resume?.();
+    const t0 = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.value = 0.7; // volum general
+    master.connect(ctx.destination);
+
+    // 1) Paper que cruix: soroll filtrat en ràfegues curtes i irregulars
+    const len = Math.floor(ctx.sampleRate * 0.7);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 3200;
+    band.Q.value = 0.7;
+    const crinkle = ctx.createGain();
+    crinkle.gain.setValueAtTime(0, t0);
+    for (let i = 0; i < 13; i++) {
+      const t = t0 + 0.12 + i * 0.045;
+      crinkle.gain.linearRampToValueAtTime(0.12 + Math.random() * 0.22, t);
+      crinkle.gain.linearRampToValueAtTime(0.02, t + 0.025);
+    }
+    crinkle.gain.linearRampToValueAtTime(0, t0 + 0.75);
+    noise.connect(band);
+    band.connect(crinkle);
+    crinkle.connect(master);
+    noise.start(t0);
+    noise.stop(t0 + 0.7);
+
+    // 2) Pop del segell: un to greu que cau de pressa
+    const pop = ctx.createOscillator();
+    const popGain = ctx.createGain();
+    pop.type = "sine";
+    pop.frequency.setValueAtTime(520, t0 + 0.3);
+    pop.frequency.exponentialRampToValueAtTime(90, t0 + 0.42);
+    popGain.gain.setValueAtTime(0.0001, t0 + 0.3);
+    popGain.gain.exponentialRampToValueAtTime(0.5, t0 + 0.305);
+    popGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+    pop.connect(popGain);
+    popGain.connect(master);
+    pop.start(t0 + 0.3);
+    pop.stop(t0 + 0.46);
+
+    // 3) Carilló quan salta la tapa: quatre notes que s'apaguen a poc a poc
+    [1046.5, 1318.5, 1568, 2093].forEach((freq, i) => {
+      const t = t0 + 0.55 + i * 0.09;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.18, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(t);
+      osc.stop(t + 1.35);
+    });
+
+    setTimeout(() => ctx.close?.(), 2600);
+  } catch {
+    // si el navegador no ho permet, la pàgina funciona igual, sense so
+  }
+}
+
 function Snow() {
   const flakes = useMemo(
     () =>
@@ -402,6 +479,22 @@ export default function App() {
     };
   }, [stage]);
 
+  // Precàrrega: mentre el regal és tancat, les fotos ja es van baixant, així
+  // quan s'obre no queden marcs buits (sobretot amb dades mòbils)
+  useEffect(() => {
+    [...LEFT_PHOTOS, ...RIGHT_PHOTOS, FINAL_PHOTO].forEach((p) => {
+      if (p?.src) new Image().src = p.src;
+    });
+  }, []);
+
+  // En tocar el regal: so d'obertura i una petita vibració on es pugui
+  const openGift = () => {
+    if (stage !== "closed") return;
+    playUnwrap();
+    setTimeout(() => navigator.vibrate?.([40, 50, 20]), 300);
+    setStage("opening");
+  };
+
   const stop = () => {
     currentAudio.current?.pause();
     currentAudio.current = null;
@@ -513,7 +606,7 @@ export default function App() {
           ]
             .filter(Boolean)
             .join(" ")}
-          onClick={() => stage === "closed" && setStage("opening")}
+          onClick={openGift}
           aria-label="Desembolicar el regal"
         >
           <Gift />
